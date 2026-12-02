@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original: http://www.klinik.uni-ulm.de/ftpdoc/klinik/sciphox/rad1/xsl/radstyle15beffrei.xsl -->
+<!-- Edited by XMLSpy® -->
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+                version="1.0">
+  <xsl:output method="html" encoding="UTF-8" media-type="text/html"/>
+
+  <xsl:template match="/">
+    <html>
+      <head>
+        <title>
+          <xsl:value-of select="BEFUND/NAME"/>
+          <xsl:text>, </xsl:text>
+          <xsl:value-of select="BEFUND/VORNAME"/>
+          <xsl:text>, geb.: </xsl:text>
+          <xsl:variable name="gebtitle" select="BEFUND/GEBDAT"/>
+          <xsl:value-of select="substring($gebtitle,7,2)"/>
+          <xsl:text>.</xsl:text>
+          <xsl:value-of select="substring($gebtitle,5,2)"/>
+          <xsl:text>.</xsl:text>
+          <xsl:value-of select="substring($gebtitle,1,4)"/>
+        </title>
+      </head>
+      <body>
+        <table width="595">
+          <tr>
+            <td align="center">
+              <font size="5"><b>KLINIK FÜR DIAGNOSTISCHE</b></font>
+            </td>
+          </tr>
+          <tr>
+            <td align="center">
+              <font size="5"><b>UND INTERVENTIONELLE RADIOLOGIE</b></font>
+            </td>
+          </tr>
+          <tr>
+            <td align="center">
+              <font size="5"><b>des Universitätsklinikums Ulm</b></font>
+            </td>
+          </tr>
+          <xsl:variable name="bereich" select="BEFUND/ERBOE"/>
+          <xsl:if test="$bereich = 'RÖDIA-OE'">
+            <tr>
+              <td align="center">
+                <font size="4">Bereich: Oberer Eselsberg</font>
+              </td>
+            </tr>
+          </xsl:if>
+          <xsl:if test="$bereich = 'RÖDIA-MB'">
+            <tr>
+              <td align="center">
+                <font size="4">Bereich: Michelsberg</font>
+              </td>
+            </tr>
+          </xsl:if>
+          <xsl:if test="$bereich = 'RÖDIA-SB'">
+            <tr>
+              <td align="center">
+                <font size="4">Bereich: Safranberg</font>
+              </td>
+            </tr>
+          </xsl:if>
+          <tr>
+            <td align="center">
+              <font size="4">Ärztl. Direktor: Prof. Dr. med. M. Beer</font>
+            </td>
+          </tr>
+        </table>
+        <br/>
+        <br/>
+
+        <xsl:variable name="dokdat" select="BEFUND/DOKDATUM"/>
+        <table width="595">
+          <div align="right">
+            <b><xsl:value-of select="substring($dokdat,7,2)"/></b>
+            <xsl:text>.</xsl:text>
+            <b><xsl:value-of select="substring($dokdat,5,2)"/></b>
+            <xsl:text>.</xsl:text>
+            <b><xsl:value-of select="substring($dokdat,1,4)"/></b>
+          </div>
+        </table>
+        <br/>
+
+        <table width="595">
+          <tr>
+            <td align="left" width="297,5">
+              <b>Patient:</b>
+              <xsl:text> </xsl:text>
+              <b><xsl:value-of select="BEFUND/NAME"/></b>
+              <xsl:text>, </xsl:text>
+              <b><xsl:value-of select="BEFUND/VORNAME"/></b>
+              <br/>
+
+              <xsl:variable name="gebdat" select="BEFUND/GEBDAT"/>
+              <b>geboren am:</b>
+              <xsl:text> </xsl:text>
+              <b><xsl:value-of select="substring($gebdat,7,2)"/></b>
+              <xsl:text>.</xsl:text>
+              <b><xsl:value-of select="substring($gebdat,5,2)"/></b>
+              <xsl:text>.</xsl:text>
+              <b><xsl:value-of select="substring($gebdat,1,4)"/></b>
+              <br/>
+
+              <b>wohnhaft in:</b>
+              <xsl:text> </xsl:text>
+              <b><xsl:value-of select="BEFUND/PLZ"/></b>
+              <xsl:text> </xsl:text>
+              <b><xsl:value-of select="BEFUND/ORT"/></b>
+              <br/>
+              <b>Straße:</b>
+              <xsl:text> </xsl:text>
+              <b><xsl:value-of select="BEFUND/STRASSE"/></b>
+              <br/>
+            </td>
+            <td align="right">
+              <b>Patienten-Nr.:</b>
+              <xsl:text> </xsl:text>
+              <b><xsl:value-of select="BEFUND/PATNR"/></b>
+              <br/>
+              <b>Fall-Nr.:</b>
+              <xsl:text> </xsl:text>
+              <b><xsl:value-of select="BEFUND/FALLNR"/></b>
+              <br/>
+              <b>Anf. OE:</b>
+              <xsl:text> </xsl:text>
+              <b><xsl:value-of select="BEFUND/ANFOE"/></b>
+            </td>
+          </tr>
+        </table>
+
+        <table width="595">
+          <HR/>
+        </table>
+        <p>
+          <table width="595">
+            <i>
+              <xsl:text>Dieser Befund wurde von </xsl:text>
+              <xsl:value-of select="BEFUND/FREITITEL"/>
+              <xsl:text> </xsl:text>
+              <xsl:value-of select="BEFUND/FREIVORNAME"/>
+              <xsl:text> </xsl:text>
+              <xsl:value-of select="BEFUND/FREINAME"/>
+              <xsl:text> digital freigegeben und ist auch ohne Unterschrift gültig.</xsl:text>
+            </i>
+          </table>
+        </p>
+
+        <b><u><xsl:value-of select="BEFUND/BESCHREIBUNG"/></u></b>
+        <pre><xsl:value-of select="BEFUND/SECTION/INHALT"/></pre>
+
+        <xsl:text>Diktiert von: </xsl:text>
+        <xsl:value-of select="BEFUND/DIKTITEL"/>
+        <xsl:text> </xsl:text>
+        <xsl:value-of select="BEFUND/DIKVORNAME"/>
+        <xsl:text> </xsl:text>
+        <xsl:value-of select="BEFUND/DIKNAME"/>
+        <br/>
+
+        <xsl:text>Befundet von: </xsl:text>
+        <xsl:value-of select="BEFUND/BEFTITEL"/>
+        <xsl:text> </xsl:text>
+        <xsl:value-of select="BEFUND/BEFVORNAME"/>
+        <xsl:text> </xsl:text>
+        <xsl:value-of select="BEFUND/BEFNAME"/>
+        <br/>
+
+        <xsl:text>Freigegeben von: </xsl:text>
+        <xsl:value-of select="BEFUND/FREITITEL"/>
+        <xsl:text> </xsl:text>
+        <xsl:value-of select="BEFUND/FREIVORNAME"/>
+        <xsl:text> </xsl:text>
+        <xsl:value-of select="BEFUND/FREINAME"/>
+
+        <p><xsl:text>Mit freundlichen Grüßen</xsl:text></p>
+        <xsl:value-of select="BEFUND/BEFTITEL"/>
+        <xsl:text> </xsl:text>
+        <xsl:value-of select="BEFUND/BEFVORNAME"/>
+        <xsl:text> </xsl:text>
+        <xsl:value-of select="BEFUND/BEFNAME"/>
+      </body>
+    </html>
+  </xsl:template>
+</xsl:stylesheet>
+
